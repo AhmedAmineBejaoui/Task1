@@ -25,4 +25,12 @@ Découvrir le code source et la documentation existante de Task1. · JavaScript
 
 ---
 
-npm install
+## Offline password-verifier demo
+
+Run `node secure-users.js` in an interactive terminal (Node.js 22+). Use a fictional alias and a newly generated demo password, never an actual account password or identifying username. Nothing is transmitted, and no machine fingerprint or launch arguments are collected. A password verifier is derived using scrypt with a unique 16-byte random salt and timing-safe comparison; the password itself is never written to disk. Generated JSON records use exclusive creation and mode 0600 on POSIX systems. They contain a sensitive verifier and must remain local. On other platforms, use a private directory with appropriate access controls.
+
+This is for learning only, not a complete authentication or account-management system. It requires no third-party runtime dependencies. Run tests: `npm test`.
+
+The previous file format used reversible encryption with a fixed key and included unnecessary system details. It is intentionally not supported by this demo; existing files are not deleted or migrated. Treat old files as sensitive and review them separately through an authorized process. Never reuse real credentials in the demo. The script does not rotate, revoke or inspect existing credentials.
+
+Reference: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
