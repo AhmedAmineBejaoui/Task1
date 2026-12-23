@@ -1,5 +1,12 @@
 {
-  "dependencies": {
-    "crypto-js": "^4.2.0"
-  }
+  "name": "task1-password-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {}
 }
